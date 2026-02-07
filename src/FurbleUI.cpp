@@ -369,6 +369,10 @@ uint32_t UI::tick(void) {
   return (esp_timer_get_time() / 1000LL);
 }
 
+bool UI::isTwoButtonNav(void) {
+  return M5.getBoard() == m5::board_t::board_M5StickS3;
+}
+
 void UI::initInputDevices(void) {
   m_Group = lv_group_create();
   lv_group_set_default(m_Group);
@@ -398,10 +402,17 @@ void UI::initInputDevices(void) {
       break;
 
     case m5::board_t::board_M5StickCPlus2:
-    case m5::board_t::board_M5StickS3:
       lv_indev_set_read_cb(m_ButtonL, buttonPWRRead);
       lv_indev_set_read_cb(m_ButtonO, buttonARead);
       lv_indev_set_read_cb(m_ButtonR, buttonBRead);
+      break;
+
+    case m5::board_t::board_M5StickS3:
+      // 2-button navigation: BtnA (ENTER) + BtnB (RIGHT) only.
+      // Power button is NOT used for navigation to prevent accidental power-off.
+      lv_indev_set_read_cb(m_ButtonO, buttonARead);
+      lv_indev_set_read_cb(m_ButtonR, buttonBRead);
+      lv_group_set_wrap(m_Group, true);
       break;
 
     case m5::board_t::board_M5Tough:
@@ -620,6 +631,21 @@ void UI::prepareShutterControl(void) {
   lv_obj_add_event_cb(m_OK, handleShutter, LV_EVENT_ALL, this);
 
   lv_obj_add_event_cb(m_Right, handleFocus, LV_EVENT_ALL, this);
+
+  // For 2-button navigation: long-press BtnB (focus button) to go back from shutter mode
+  if (isTwoButtonNav()) {
+    lv_obj_add_event_cb(
+        m_Right,
+        [](lv_event_t *e) {
+          auto *ui = static_cast<UI *>(lv_event_get_user_data(e));
+          if (ui->m_ControlMode == ControlMode::SHUTTER) {
+            lv_obj_t *back = lv_menu_get_main_header_back_button(m_MainMenu.main);
+            lv_obj_send_event(back, LV_EVENT_CLICKED, m_MainMenu.main);
+            ui->configureControl(ControlMode::MENU);
+          }
+        },
+        LV_EVENT_LONG_PRESSED, this);
+  }
 }
 
 lv_obj_t *UI::addIcon(const lv_image_dsc_t *symbol) {
@@ -959,7 +985,9 @@ void UI::displayNavigationBar(bool show) {
   if (!M5.Touch.isEnabled()) {
     if (show) {
       lv_obj_clear_flag(m_NavBar, LV_OBJ_FLAG_HIDDEN);
-      lv_obj_clear_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      if (!isTwoButtonNav()) {
+        lv_obj_clear_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      }
       lv_obj_clear_flag(m_OK, LV_OBJ_FLAG_HIDDEN);
       lv_obj_clear_flag(m_Right, LV_OBJ_FLAG_HIDDEN);
     } else {
@@ -999,9 +1027,17 @@ void UI::configureControl(ControlMode mode, bool set) {
 
 void UI::configShutterControl(void) {
   if (!M5.Touch.isEnabled()) {
-    lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_back_24, 0);
-    lv_obj_set_style_bg_image_src(m_Right, &icon_center_focus_strong_24, 0);
-    lv_obj_set_style_bg_image_src(m_OK, &icon_camera_24, 0);
+    if (isTwoButtonNav()) {
+      // 2-button mode: hide back button, show only camera + focus
+      lv_obj_add_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_style_bg_image_src(m_OK, &icon_camera_24, 0);
+      lv_obj_set_style_bg_image_src(m_Right, &icon_center_focus_strong_24, 0);
+    } else {
+      lv_obj_clear_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_back_24, 0);
+      lv_obj_set_style_bg_image_src(m_OK, &icon_camera_24, 0);
+      lv_obj_set_style_bg_image_src(m_Right, &icon_center_focus_strong_24, 0);
+    }
 
     lv_indev_set_type(m_ButtonL, LV_INDEV_TYPE_BUTTON);
     lv_indev_set_type(m_ButtonO, LV_INDEV_TYPE_BUTTON);
@@ -1034,7 +1070,13 @@ void UI::configShutterControl(void) {
 
 void UI::configMenuControl(void) {
   if (!M5.Touch.isEnabled()) {
-    lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_upward_24, 0);
+    if (isTwoButtonNav()) {
+      // 2-button mode: hide left button, show only confirm + next
+      lv_obj_add_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+    } else {
+      lv_obj_clear_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_upward_24, 0);
+    }
     lv_obj_set_style_bg_image_src(m_OK, &icon_check_24, 0);
     lv_obj_set_style_bg_image_src(m_Right, &icon_arrow_downward_24, 0);
 
@@ -1046,7 +1088,13 @@ void UI::configMenuControl(void) {
 
 void UI::configSliderControl(void) {
   if (!M5.Touch.isEnabled()) {
-    lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_back_24, 0);
+    if (isTwoButtonNav()) {
+      // 2-button mode: hide back button, show only confirm + forward
+      lv_obj_add_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+    } else {
+      lv_obj_clear_flag(m_Left, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_style_bg_image_src(m_Left, &icon_arrow_back_24, 0);
+    }
     lv_obj_set_style_bg_image_src(m_OK, &icon_check_24, 0);
     lv_obj_set_style_bg_image_src(m_Right, &icon_arrow_forward_24, 0);
   }
@@ -1760,6 +1808,26 @@ void UI::addDisplayMenu(const menu_t &parent) {
       },
       LV_EVENT_RELEASED, NULL);
 
+  // Wrap-around for 2-button navigation: at max, RIGHT wraps to min
+  if (isTwoButtonNav()) {
+    lv_obj_add_event_cb(
+        slider,
+        [](lv_event_t *e) {
+          auto *slider = static_cast<lv_obj_t *>(lv_event_get_target(e));
+          uint32_t key = lv_event_get_key(e);
+          if (key == LV_KEY_RIGHT && lv_obj_has_state(slider, LV_STATE_EDITED)) {
+            int32_t value = lv_slider_get_value(slider);
+            int32_t max_val = lv_slider_get_max_value(slider);
+            int32_t min_val = lv_slider_get_min_value(slider);
+            if (value >= max_val) {
+              lv_slider_set_value(slider, min_val, LV_ANIM_ON);
+              lv_obj_send_event(slider, LV_EVENT_VALUE_CHANGED, NULL);
+            }
+          }
+        },
+        LV_EVENT_KEY, NULL);
+  }
+
   // Add inactivity timeout control
   label = lv_label_create(cont);
   lv_label_set_text(label, "Inactivity timeout");
@@ -1873,6 +1941,26 @@ void UI::addTransmitPowerMenu(const menu_t &parent) {
         }
       },
       LV_EVENT_ALL, this);
+
+  // Wrap-around for 2-button navigation: at max, RIGHT wraps to min
+  if (isTwoButtonNav()) {
+    lv_obj_add_event_cb(
+        slider,
+        [](lv_event_t *e) {
+          auto *slider = static_cast<lv_obj_t *>(lv_event_get_target(e));
+          uint32_t key = lv_event_get_key(e);
+          if (key == LV_KEY_RIGHT && lv_obj_has_state(slider, LV_STATE_EDITED)) {
+            int32_t value = lv_slider_get_value(slider);
+            int32_t max_val = lv_slider_get_max_value(slider);
+            int32_t min_val = lv_slider_get_min_value(slider);
+            if (value >= max_val) {
+              lv_slider_set_value(slider, min_val, LV_ANIM_ON);
+              lv_obj_send_event(slider, LV_EVENT_VALUE_CHANGED, NULL);
+            }
+          }
+        },
+        LV_EVENT_KEY, NULL);
+  }
 
   lv_menu_set_load_page_event(menu.main, menu.button, menu.page);
 }

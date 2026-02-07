@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Changed
+- **M5StickS3: Implemented 2-button navigation system**
+  - Removed power button from UI navigation to prevent accidental power-off/reset
+  - BtnA (front button): Selection/confirmation (ENTER)
+  - BtnB (side button): Cycle through menus and options (RIGHT with wrap-around)
+  - Added `lv_group_set_wrap()` for circular menu navigation
+  - Sliders (brightness, TX power) wrap from max to min values
+  - Shutter mode: BtnA triggers shutter, BtnB short-press for focus, long-press to go back
+  - Left navigation button hidden in all control modes on M5StickS3
+  - Other M5 devices (M5StickCPlus2, M5Stack) retain 3-button navigation
+
 ### Ported from furble PR #250 (`vTEST-245g`)
 - Extract power management into `powermgmt.h`/`powermgmt.cpp` module
 - Replace inline `esp_pm_configure()` in `main.cpp` with `powermgmt_sleep(true)`

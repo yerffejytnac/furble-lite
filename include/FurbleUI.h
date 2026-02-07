@@ -264,6 +264,9 @@ class UI {
 
   void initInputDevices(void);
 
+  /** Check if device uses 2-button navigation (no LEFT button). */
+  static bool isTwoButtonNav(void);
+
   static void setTheme(std::string name);
 
   void prepareShutterControl(void);
