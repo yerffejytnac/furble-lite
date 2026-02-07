@@ -166,7 +166,11 @@ pio run -e m5stick-s3
 
 ## Acknowledgements
 
-Based on [furble](https://github.com/gkoh/furble) by gkoh - a multi-camera BLE remote for M5Stack devices.
+This project is derived from [furble](https://github.com/gkoh/furble) by
+[gkoh](https://github.com/gkoh), a multi-camera BLE remote supporting
+Fujifilm, Canon, Nikon, and Sony cameras across multiple M5Stack devices.
+The BLE protocol implementations, UI framework, and overall architecture
+originate from furble.
 
 ## License
 
