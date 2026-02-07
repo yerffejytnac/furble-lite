@@ -69,6 +69,7 @@ class UI {
 
   typedef struct {
     lv_obj_t *batteryIcon;
+    lv_obj_t *batteryLabel;
     lv_obj_t *reconnectIcon;
     bool screenLocked;
   } status_t;

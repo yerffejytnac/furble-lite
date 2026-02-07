@@ -146,6 +146,8 @@ UI::UI(const interval_t &interval) : m_Intervalometer(interval) {
 
   m_Status.reconnectIcon = addIcon(&icon_all_inclusive);
   m_Status.batteryIcon = addIcon(&icon_battery_android_frame_4);
+  m_Status.batteryLabel = lv_label_create(m_Header);
+  lv_label_set_text(m_Status.batteryLabel, "");
   m_Status.screenLocked = false;
 
   // refresh icons every 250ms
@@ -176,6 +178,9 @@ UI::UI(const interval_t &interval) : m_Intervalometer(interval) {
           symbol = &icon_battery_android_0;
         }
         lv_image_set_src(status->batteryIcon, symbol);
+        if (level >= 0) {
+          lv_label_set_text_fmt(status->batteryLabel, "%ld%%", level);
+        }
 #endif
 
         static lv_obj_t *lockMsgBox = NULL;
@@ -846,10 +851,10 @@ void UI::addMainMenu(void) {
   lv_obj_add_event_cb(
       off.button,
       [](lv_event_t *e) {
-#if defined(FURBLE_M5STACK_CORE)
-        esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
-#endif
-        M5.Power.powerOff();
+        M5.Display.sleep();
+        M5.Display.waitDisplay();
+        esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
+        M5.Power.deepSleep(0, false);
       },
       LV_EVENT_CLICKED, NULL);
 
