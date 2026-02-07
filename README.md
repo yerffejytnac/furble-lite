@@ -1,4 +1,4 @@
-# FujiTrigger
+# furble-lite
 
 A wireless Bluetooth Low Energy remote shutter control for Fujifilm cameras, built for the [M5StickS3](https://docs.m5stack.com/en/core/M5StickS3) ESP32-S3 device.
 
@@ -38,8 +38,8 @@ Cameras running newer firmware connect via **FujifilmSecure** (encrypted/bonded)
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/youruser/fujitrigger.git
-cd fujitrigger
+git clone https://github.com/yerffejytnac/furble-lite.git
+cd furble-lite
 ```
 
 ### Build
@@ -110,7 +110,7 @@ The built-in intervalometer supports:
 ## Project Structure
 
 ```
-fujitrigger/
+furble-lite/
 ├── lib/
 │   ├── furble/           # BLE camera control library (from furble)
 │   └── preferences/      # NVS storage wrapper
