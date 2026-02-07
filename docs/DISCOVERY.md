@@ -6,6 +6,6 @@ We are also ONLY concerned with camera support for Fujifilm cameras.
 
 ### Goals
 
-Create a lightweight, performance optimized version of `furble` for the M5StickS3 device, and only for use with Fujifilm camera control over BLE that will live in the `m5sticks3-ble` repo, and can be compiled and deployed as its own, separate project.
+Create a lightweight, performance optimized version of `furble` for the M5StickS3 device, and only for use with Fujifilm camera control over BLE that will live in the `fujitrigger` repo, and can be compiled and deployed as its own, separate project.
 
 Implement a slimmed down version only for the M5StickS3 **without removing any necessary code to compile/install on a real device**.

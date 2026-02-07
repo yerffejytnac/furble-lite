@@ -145,7 +145,7 @@ class UI {
 #if (FURBLE_TEST_VERSION + 0)
   static constexpr const char *m_Title = FURBLE_VERSION;
 #else
-  static constexpr const char *m_Title = FURBLE_STR;
+  static constexpr const char *m_Title = FUJITRIGGER_STR;
 #endif
   static const uint8_t m_BrightnessSteps = 16;
 

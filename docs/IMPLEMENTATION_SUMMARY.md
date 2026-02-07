@@ -1,7 +1,7 @@
-# M5StickS3 BLE Remote - Implementation Summary
+# FujiTrigger - Implementation Summary
 
 ## Project Overview
-This is a lightweight, standalone BLE remote control application for the M5StickS3 device that connects to Fujifilm cameras over Bluetooth Low Energy. It's a slimmed-down, Fujifilm-only version of the furble multi-camera remote project.
+FujiTrigger is a lightweight, standalone BLE remote control application for the M5StickS3 device that connects to Fujifilm cameras over Bluetooth Low Energy. It's a slimmed-down, Fujifilm-only version of the [furble](https://github.com/gkoh/furble) multi-camera remote project.
 
 ## Key Changes from furble
 
@@ -34,11 +34,10 @@ This is a lightweight, standalone BLE remote control application for the M5Stick
 ## Project Structure
 
 ```
-m5sticks3-ble/
+fujitrigger/
 ├── lib/
 │   ├── furble/          # Camera BLE library (Fujifilm only)
-│   ├── preferences/      # NVS storage wrapper
-│   └── blowfish/         # Encryption for FujifilmSecure
+│   └── preferences/      # NVS storage wrapper
 ├── src/                  # Application layer
 │   ├── main.cpp
 │   ├── FurbleControl.cpp/h
@@ -82,7 +81,7 @@ m5sticks3-ble/
 
 ### Build Command
 ```bash
-cd m5sticks3-ble
+cd fujitrigger
 pio run -e m5stick-s3
 ```
 

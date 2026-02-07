@@ -37,7 +37,7 @@ class Device {
   static const std::string getStringID(void);
 
  private:
-  static constexpr size_t DEVICE_ID_STR_MAX = 16;
+  static constexpr size_t DEVICE_ID_STR_MAX = 32;
 
   static uint64_t getEfuseMac(void);
 

@@ -155,7 +155,7 @@ void Settings::init(void) {
 
   // Set default values for all settings
   for (const auto &it : m_Setting) {
-    auto &setting = it.second;
+    const auto &setting = it.second;
     m_Prefs.begin(setting.nvs_namespace, false);
     if (!m_Prefs.isKey(setting.key)) {
       switch (setting.type) {

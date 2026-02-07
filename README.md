@@ -1,4 +1,4 @@
-# M5StickS3 BLE Remote for Fujifilm Cameras
+# FujiTrigger
 
 A wireless Bluetooth Low Energy remote shutter control for Fujifilm cameras, built for the [M5StickS3](https://docs.m5stack.com/en/core/M5StickS3) ESP32-S3 device.
 
@@ -38,8 +38,8 @@ Cameras running newer firmware connect via **FujifilmSecure** (encrypted/bonded)
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/youruser/m5sticks3-ble.git
-cd m5sticks3-ble
+git clone https://github.com/youruser/fujitrigger.git
+cd fujitrigger
 ```
 
 ### Build
@@ -110,11 +110,10 @@ The built-in intervalometer supports:
 ## Project Structure
 
 ```
-m5sticks3-ble/
+fujitrigger/
 ├── lib/
-│   ├── furble/           # BLE camera control library
-│   ├── preferences/      # NVS storage wrapper
-│   └── blowfish/         # Encryption (FujifilmSecure)
+│   ├── furble/           # BLE camera control library (from furble)
+│   └── preferences/      # NVS storage wrapper
 ├── src/                  # Application source
 ├── include/              # Application headers
 ├── components/icons/     # LVGL UI icons

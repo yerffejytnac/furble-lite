@@ -289,7 +289,8 @@ UI::UI(const interval_t &interval) : m_Intervalometer(interval) {
   m_IntervalTimer = lv_timer_create(intervalometer, 100, &m_Intervalometer);
   lv_timer_pause(m_IntervalTimer);
 
-  addMainMenu();}
+  addMainMenu();
+}
 
 void UI::buttonPWRRead(lv_indev_t *drv, lv_indev_data_t *data) {
   data->key = *(static_cast<uint32_t *>(lv_indev_get_user_data(drv)));
@@ -883,7 +884,8 @@ void UI::addMainMenu(void) {
         } else if (page == m_Menu.at(m_ScanStr).page) {
           menu_t &menu = m_Menu.at(m_ScanStr);
           lv_obj_clean(menu.page);
-          CameraList::clear();          scan.clear();
+          CameraList::clear();
+          scan.clear();
           scan.start(
               [](void *param) {
                 auto *menu = static_cast<menu_t *>(param);
@@ -1902,7 +1904,8 @@ void UI::addSettingsMenu(void) {
   lv_obj_center(menu.page);
 
   addDisplayMenu(menu);
-  addFeaturesMenu(menu);  addIntervalometerMenu(menu);
+  addFeaturesMenu(menu);
+  addIntervalometerMenu(menu);
   addThemeMenu(menu);
   addTransmitPowerMenu(menu);
   addAboutMenu(menu);

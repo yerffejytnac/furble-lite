@@ -2,7 +2,7 @@
 
 ## Initial Release
 
-Standalone Fujifilm BLE remote for M5StickS3, derived from
+FujiTrigger - standalone Fujifilm BLE remote for M5StickS3, derived from
 [furble](https://github.com/gkoh/furble).
 
 ### Added
