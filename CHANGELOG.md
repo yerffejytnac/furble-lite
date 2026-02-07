@@ -1,8 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Ported from furble PR #250 (`vTEST-245g`)
+- Extract power management into `powermgmt.h`/`powermgmt.cpp` module
+- Replace inline `esp_pm_configure()` in `main.cpp` with `powermgmt_sleep(true)`
+- Add `PRIV_REQUIRES esp_pm` to CMakeLists.txt
+- Clean up commented-out icon sources from CMakeLists.txt
+
+### Not ported (GPS-specific, not applicable)
+- Dynamic light sleep toggle in `FurbleGPS.cpp` (disables light sleep when
+  GPS UART is active on M5StickS3) - GPS has been removed from this project
+
+### Added
+- Battery percentage label displayed next to battery icon in header
+- Working power off via `deepSleep(0)` for M5StickS3
+
+### Fixed
+- Power off menu option now stays off (uses `deepSleep` instead of `powerOff`)
+
 ## Initial Release
 
-FujiTrigger - standalone Fujifilm BLE remote for M5StickS3, derived from
+Standalone Fujifilm BLE remote for M5StickS3, derived from
 [furble](https://github.com/gkoh/furble).
 
 ### Added
